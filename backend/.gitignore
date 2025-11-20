@@ -1,0 +1,34 @@
+# Maven build output
+/target/
+**/target/
+
+# Spring Boot generated metadata
+*.jar
+*.war
+*.ear
+
+# Logs and runtime data
+*.log
+logs/
+
+# Local environment overrides
+application-*.yml
+application-*.yaml
+application-*.properties
+.env
+
+# IDE specific files
+.ide/
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.project
+.classpath
+.factorypath
+.vscode/
+
+# OS specific files
+.DS_Store
+Thumbs.db

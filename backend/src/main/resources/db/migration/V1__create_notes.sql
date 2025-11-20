@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS notes (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    content TEXT NOT NULL,
+    archived BOOLEAN NOT NULL DEFAULT FALSE,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS note_tags (
+    note_id BIGINT NOT NULL REFERENCES notes(id) ON DELETE CASCADE,
+    tag VARCHAR(64) NOT NULL,
+    PRIMARY KEY (note_id, tag)
+);
+
+CREATE TABLE IF NOT EXISTS note_categories (
+    note_id BIGINT NOT NULL REFERENCES notes(id) ON DELETE CASCADE,
+    category VARCHAR(64) NOT NULL,
+    PRIMARY KEY (note_id, category)
+);
+
